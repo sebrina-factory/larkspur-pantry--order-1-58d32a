@@ -32,3 +32,9 @@ def calculate_missing_item_refund(meal_price_cents: int) -> int:
 @helper("Returns store credit amount in cents if photo provided, else zero.")
 def calculate_spoiled_item_credit(meal_price_cents: int, has_photo: bool) -> int:
     return meal_price_cents if has_photo else 0
+
+
+# --- stage: validate_meal_swap ---
+@helper("Returns True if the swap is allowed, False if it contains a declared allergen.")
+def validate_meal_swap(target_meal_allergens: list, subscription_allergens: list) -> bool:
+    return not any(allergen in subscription_allergens for allergen in target_meal_allergens)
