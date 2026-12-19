@@ -17,3 +17,12 @@ def helper(doc: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
         HELPERS[fn.__name__] = {"fn": fn, "doc": doc}
         return fn
     return wrap
+
+import datetime  # noqa: E402,F401
+import math  # noqa: E402,F401
+
+
+# --- stage: calculate_missing_item_refund ---
+@helper("Returns the exact meal price in cents to refund for a missing item.")
+def calculate_missing_item_refund(meal_price_cents: int) -> int:
+    return meal_price_cents
