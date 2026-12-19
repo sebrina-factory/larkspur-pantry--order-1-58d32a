@@ -26,3 +26,9 @@ import math  # noqa: E402,F401
 @helper("Returns the exact meal price in cents to refund for a missing item.")
 def calculate_missing_item_refund(meal_price_cents: int) -> int:
     return meal_price_cents
+
+
+# --- stage: calculate_spoiled_item_credit ---
+@helper("Returns store credit amount in cents if photo provided, else zero.")
+def calculate_spoiled_item_credit(meal_price_cents: int, has_photo: bool) -> int:
+    return meal_price_cents if has_photo else 0
