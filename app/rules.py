@@ -38,3 +38,19 @@ def calculate_spoiled_item_credit(meal_price_cents: int, has_photo: bool) -> int
 @helper("Returns True if the swap is allowed, False if it contains a declared allergen.")
 def validate_meal_swap(target_meal_allergens: list, subscription_allergens: list) -> bool:
     return not any(allergen in subscription_allergens for allergen in target_meal_allergens)
+
+
+# --- stage: is_thursday_box_change_on_time ---
+@helper("Returns True if requested before Tuesday 18:00, False otherwise.")
+def is_thursday_box_change_on_time(request_day: str, request_hour: int) -> bool:
+    days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+    if request_day not in days:
+        return False
+    day_idx = days.index(request_day)
+    tue_idx = days.index("Tuesday")
+
+    if day_idx < tue_idx:
+        return True
+    if day_idx == tue_idx:
+        return request_hour < 18
+    return False
