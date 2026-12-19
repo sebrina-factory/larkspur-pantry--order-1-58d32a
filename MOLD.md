@@ -8,7 +8,7 @@ Goal: Handle customer tickets end to end for skips, pauses, cancellations, addre
 
 ## Approval
 
-Above 0 cents (exclusive) waits for approval in `teamchat_request_approval`. Source: ask:aoife#7
+Above 2000 cents (exclusive) waits for approval in `accounts`. Source: change:larkspur-change-1
 
 ## Rules
 
@@ -22,6 +22,7 @@ Above 0 cents (exclusive) waits for approval in `teamchat_request_approval`. Sou
 | R5 | A change is requested for Tuesday boxes after Sunday 18:00 Irish time | Apply the change to the following week | ask:declan#5 |
 | R6 | A change is requested for Thursday boxes after Tuesday 18:00 Irish time | Apply the change to the following week | ask:declan#5 |
 | R7 | A change is requested for Saturday boxes after Thursday 18:00 Irish time | Apply the change to the following week | ask:declan#5 |
+| CHANGE-larkspur-change-1 | from now on (overrides older rules where they differ) | Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00. | change:larkspur-change-1 |
 
 ## Open questions
 
